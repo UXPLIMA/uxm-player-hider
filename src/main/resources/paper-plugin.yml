@@ -1,0 +1,52 @@
+name: uxmPlayerHider
+version: '${version}'
+main: com.uxplima.playerhider.bootstrap.PlayerHiderPlugin
+loader: com.uxplima.playerhider.bootstrap.PlayerHiderLoader
+api-version: '26.2'
+authors: ['UXPLIMA']
+description: 'Hide the crowd in a lobby, in three steps rather than two.'
+website: 'https://www.uxplima.com'
+folia-supported: true
+
+dependencies:
+  server:
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+    Vault:
+      load: BEFORE
+      required: false
+    mcMMO:
+      load: BEFORE
+      required: false
+
+permissions:
+  uxmplayerhider.language:
+    description: 'Read this plugin in a language of your own.'
+    default: true
+  uxmplayerhider.admin.language:
+    description: Set or clear the language another player reads
+    default: op
+  uxmplayerhider.use:
+    description: Hide the other players, or show them again
+    default: true
+
+  uxmplayerhider.cooldown.bypass:
+    description: Toggle again without waiting out the cooldown
+    default: op
+  uxmplayerhider.important:
+    description: Stay visible to a player who has hidden everybody but the important ones
+    default: op
+
+  uxmplayerhider.admin.*:
+    description: Everything an operator does with this plugin
+    default: op
+  uxmplayerhider.admin.doctor:
+    description: Ask how this plugin is
+    default: op
+  uxmplayerhider.admin.version:
+    description: Read the version this server runs
+    default: op
+  uxmplayerhider.admin.reload:
+    description: Read the configuration again
+    default: op
