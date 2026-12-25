@@ -3,6 +3,7 @@ package com.uxplima.playerhider.adapter.outbound;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
+import com.uxplima.playerhider.application.message.Keys;
 import com.uxplima.uxmlib.health.HealthCheck;
 import com.uxplima.uxmlib.health.HealthResult;
 
@@ -14,18 +15,16 @@ public final class PluginHealth {
         return check(
                 "storage",
                 () -> answers.getAsBoolean()
-                        ? HealthResult.ok(where.get())
-                        : HealthResult.fail(
-                                "the storage did not answer: no hiding choice is remembered between sessions"));
+                        ? HealthResult.ok(Keys.DOCTOR_STORAGE_ANSWERED, "where", where.get())
+                        : HealthResult.fail(Keys.DOCTOR_STORAGE_SILENT));
     }
 
     public static HealthCheck placeholders(BooleanSupplier published) {
         return check(
                 "placeholders",
                 () -> published.getAsBoolean()
-                        ? HealthResult.ok("published")
-                        : HealthResult.warn("PlaceholderAPI is not on this server, so our placeholders publish"
-                                + " nothing: every other part of the plugin works"));
+                        ? HealthResult.ok(Keys.DOCTOR_PLACEHOLDERS_PUBLISHED)
+                        : HealthResult.warn(Keys.DOCTOR_PLACEHOLDERS_ABSENT));
     }
 
     private static HealthCheck check(String name, Supplier<HealthResult> answer) {

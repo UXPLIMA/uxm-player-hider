@@ -79,7 +79,17 @@ public enum Keys implements MessageKey {
     DOCTOR_WELL("admin.doctor.well", "<tag:'HIDER'> <body>Everything answered."),
     DOCTOR_UNWELL(
             "admin.doctor.unwell",
-            "<etag:'ERROR'> <body>Something is wrong above. The console carries the whole of it.");
+            "<etag:'ERROR'> <body>Something is wrong above. The console carries the whole of it."),
+    DOCTOR_CHECK_STORAGE("admin.doctor.check.storage", "storage"),
+    DOCTOR_CHECK_PLACEHOLDERS("admin.doctor.check.placeholders", "placeholders"),
+    DOCTOR_STORAGE_ANSWERED("admin.doctor.storage.answered", "the database answered: <where>"),
+    DOCTOR_STORAGE_SILENT("admin.doctor.storage.silent", "the storage did not answer, so hiding choices are not saved"),
+    DOCTOR_PLACEHOLDERS_PUBLISHED("admin.doctor.placeholders.published", "published"),
+    DOCTOR_PLACEHOLDERS_ABSENT(
+            "admin.doctor.placeholders.absent",
+            "PlaceholderAPI is not on this server, so our placeholders show nothing; the rest works");
+    public static final String DOCTOR_CHECKS = "admin.doctor.check";
+
     private final String path;
     private final String defaultTemplate;
 

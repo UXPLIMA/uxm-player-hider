@@ -27,7 +27,7 @@ import com.uxplima.uxmlib.text.language.LanguageNames;
 import com.uxplima.uxmlib.text.language.LanguageSettings;
 import com.uxplima.uxmlib.text.message.Messages;
 
-@FromConfig(value = HideCommand.KEY, fallbackName = "hide", description = "Choose how much of the crowd you see")
+@FromConfig(value = HideCommand.KEY, fallbackName = "hide", description = "Hide or show other players")
 @Permission("uxmplayerhider.use")
 public final class HideCommand {
 
@@ -55,7 +55,7 @@ public final class HideCommand {
         presenter.cycle(player);
     }
 
-    @FromConfig(value = "state", fallbackName = "state", description = "Move to a named state")
+    @FromConfig(value = "state", fallbackName = "state", description = "Choose which players you see")
     @PlayerOnly
     public void state(Player player, @Arg("state") VisibilityState state) {
         presenter.set(player, state);
@@ -64,16 +64,13 @@ public final class HideCommand {
     @FromConfig(
             value = "status",
             fallbackName = "status",
-            description = "Report the current state and how many players it hides")
+            description = "Show which players you see and how many are hidden")
     @PlayerOnly
     public void status(Player player) {
         presenter.status(player);
     }
 
-    @FromConfig(
-            value = "lang",
-            fallbackName = "lang",
-            description = "Say what language this player reads, and what else this server has")
+    @FromConfig(value = "lang", fallbackName = "lang", description = "Show your language and the ones you can pick")
     @Permission("uxmplayerhider.language")
     @PlayerOnly
     public void language(Player player) {
@@ -84,10 +81,7 @@ public final class HideCommand {
         messages.send(player, Keys.LANGUAGE_CHOICES, Text.component("languages", availableLanguages(player)));
     }
 
-    @FromConfig(
-            value = "lang-set",
-            fallbackName = "lang set",
-            description = "Read this plugin in one language, whatever the client is set to")
+    @FromConfig(value = "lang-set", fallbackName = "lang set", description = "Choose the language you read")
     @Permission("uxmplayerhider.language")
     @PlayerOnly
     public void setLanguage(Player player, @Arg("language") @SuggestUsing(LanguageSuggestions.KEY) String language) {
@@ -112,10 +106,7 @@ public final class HideCommand {
         messages.send(player, Keys.LANGUAGE_CHANGED, Text.placeholder("language", LanguageNames.of(locale)));
     }
 
-    @FromConfig(
-            value = "lang-reset",
-            fallbackName = "lang reset",
-            description = "Follow the client again, as a player who never chose anything does")
+    @FromConfig(value = "lang-reset", fallbackName = "lang reset", description = "Go back to your game's language")
     @Permission("uxmplayerhider.language")
     @PlayerOnly
     public void resetLanguage(Player player) {
@@ -129,7 +120,7 @@ public final class HideCommand {
     @FromConfig(
             value = "lang-set-player",
             fallbackName = "lang set-player",
-            description = "Set the language another player reads")
+            description = "Set another player's language")
     @Permission("uxmplayerhider.admin.language")
     public void setLanguageOf(
             Sender sender,
@@ -141,7 +132,7 @@ public final class HideCommand {
     @FromConfig(
             value = "lang-reset-player",
             fallbackName = "lang reset-player",
-            description = "Clear the language another player chose")
+            description = "Clear another player's language choice")
     @Permission("uxmplayerhider.admin.language")
     public void resetLanguageOf(Sender sender, @Arg("player") @SuggestUsing(PlayerNames.KEY) String name) {
         anotherPlayer().reset(sender.bukkit(), name);
