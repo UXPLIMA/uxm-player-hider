@@ -82,6 +82,7 @@ public enum Keys implements MessageKey {
             "<etag:'ERROR'> <body>Something is wrong above. The console carries the whole of it."),
     DOCTOR_CHECK_STORAGE("admin.doctor.check.storage", "storage"),
     DOCTOR_CHECK_PLACEHOLDERS("admin.doctor.check.placeholders", "placeholders"),
+    DOCTOR_STORAGE_ANSWERED("admin.doctor.storage.answered", "the database answered: <where>"),
     DOCTOR_STORAGE_SILENT("admin.doctor.storage.silent", "the storage did not answer, so hiding choices are not saved"),
     DOCTOR_PLACEHOLDERS_PUBLISHED("admin.doctor.placeholders.published", "published"),
     DOCTOR_PLACEHOLDERS_ABSENT(
